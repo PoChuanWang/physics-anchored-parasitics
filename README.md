@@ -58,7 +58,43 @@ The model predicts **coupling capacitance only**. Resistance is geometry-determi
 
 Key findings: physics-as-a-feature **beats** a learned GNN; the 0.90-quantile estimate covers
 golden coupling on **90.0%** of ~157k nets by construction; pre-route, the bottleneck is
-geometry estimation,
-not the physics.
+geometry estimation, not the physics.
 
 ## Repository layout
+
+```
+physics-anchored-parasitics/
+tier1_characterization/     Stage 1 - field-solver characterization
+  config.py
+  models.py
+  gen_structures.py
+  train_residual.py
+  REPRODUCE.md
+tier2_design/                Stage 2 - real routed AES-128 (GT2N 2 nm)
+  orfs_flow/                 u25/u40/u55 config.mk + run_all.sh (utilization sweep)
+  feature_extraction/
+  spef_rescale.py
+  timing.tcl
+data/
+  structures_golden.csv
+  net_cap_golden.csv
+  predictions.csv
+```
+
+## Built on
+
+- **GT2N** — open-source 2 nm nanosheet-GAAFET PDK with backside power delivery
+  (D. E. Shim, P. Kumar, D. Jang, A. Naeemi, Georgia Tech, 2025).
+- **OpenROAD / OpenRCX** — open-source place-and-route and parasitic extraction.
+- **Synopsys** Sentaurus SDE, Raphael FX, PrimeTime.
+- Anchor model: T. Sakurai & K. Tamaru, *Simple formulas for two- and three-dimensional
+  capacitances*, IEEE TED, 1983.
+
+## Author
+
+**Po-Chuan (Morris) Wang** — Graduate Research Assistant, Nanoelectronics Research Lab,
+Georgia Institute of Technology.
+
+## License
+
+Released under the MIT License — see `LICENSE`.
