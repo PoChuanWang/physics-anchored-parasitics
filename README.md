@@ -78,8 +78,6 @@ data/
   structures_golden.csv
   net_cap_golden.csv
   predictions.csv
-docs/summary.pdf
-slides/Business_Challenge.pptx
 ```
 
 ## Built on
